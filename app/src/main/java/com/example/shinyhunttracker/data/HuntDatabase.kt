@@ -14,4 +14,9 @@ abstract class HuntDatabase : RoomDatabase() {
 
     abstract fun huntDao(): HuntDao
 
+    companion object {
+        @Volatile
+        private var INSTANCE: HuntDatabase? = null
+    }
+
 }
