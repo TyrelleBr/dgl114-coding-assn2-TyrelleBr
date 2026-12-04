@@ -9,9 +9,19 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.shinyhunttracker.databinding.FragmentHuntListBinding
 import com.example.shinyhunttracker.models.Hunt
 import android.content.Intent
+import androidx.fragment.app.viewModels
+import com.example.shinyhunttracker.data.HuntDatabase
+import com.example.shinyhunttracker.data.HuntRepository
+import com.example.shinyhunttracker.viewmodel.HuntViewModel
+import com.example.shinyhunttracker.viewmodel.HuntViewModelFactory
 
 class HuntListFragment : Fragment() {
 
+    private val huntViewModel: HuntViewModel by viewModels {
+        val database = HuntDatabase.getDatabase(requireContext())
+        val repository = HuntRepository(database.huntDao())
+        HuntViewModelFactory(repository)
+    }
     private var _binding: FragmentHuntListBinding? = null
     private val binding get() = _binding!!
 
@@ -28,7 +38,7 @@ class HuntListFragment : Fragment() {
 
         binding.huntRecyclerView.layoutManager = LinearLayoutManager(requireContext())
 
-        binding.huntRecyclerView.adapter = HuntAdapter(hunts) { hunt ->
+        binding.huntRecyclerView.adapter = HuntAdapter(emptyList()) { hunt ->
 
             val intent = Intent(requireContext(), EncounterCounterActivity::class.java)
 
@@ -47,11 +57,5 @@ class HuntListFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-
-    private val hunts = listOf(
-        Hunt("Cubone", "Pokemon Fire Red", 0),
-        Hunt("Rayquaza", "Pokemon Emerald", 100),
-        Hunt("Shinx", "Pokemon Platinum", 4000)
-    )
 
 }
