@@ -15,6 +15,11 @@ class HuntViewModel(private val repository: HuntRepository) : ViewModel() {
         viewModelScope.launch {
             repository.insertHunt(hunt)
         }
+    }
 
+    fun updateHunt(hunt: HuntEntity) {
+        viewModelScope.launch {
+            repository.updateHunt(hunt)
+        }
     }
 }
