@@ -38,7 +38,7 @@ class HuntListFragment : Fragment() {
 
         binding.huntRecyclerView.layoutManager = LinearLayoutManager(requireContext())
 
-        binding.huntRecyclerView.adapter = HuntAdapter(emptyList()) { hunt ->
+        val huntAdapter = HuntAdapter(emptyList()) { hunt ->
 
             val intent = Intent(requireContext(), EncounterCounterActivity::class.java)
 
@@ -49,6 +49,8 @@ class HuntListFragment : Fragment() {
             startActivity(intent)
 
         }
+
+        binding.huntRecyclerView.adapter = huntAdapter
 
         return binding.root
     }
