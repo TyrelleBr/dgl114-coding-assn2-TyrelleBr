@@ -1,4 +1,4 @@
-package com.example.shinyhunttracker.viemodel
+package com.example.shinyhunttracker.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.example.shinyhunttracker.data.HuntEntity
@@ -25,7 +25,7 @@ class HuntViewModel(private val repository: HuntRepository) : ViewModel() {
 
     fun deleteHunt(hunt: HuntEntity) {
         viewModelScope.launch {
-            repository.updateHunt(hunt)
+            repository.deleteHunt(hunt)
         }
     }
 }
