@@ -4,18 +4,18 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.shinyhunttracker.databinding.ItemHuntBinding
-import com.example.shinyhunttracker.models.Hunt
+import com.example.shinyhunttracker.data.HuntEntity
 
 class HuntAdapter(
-    private val hunts: List<Hunt>,
-    private val onHuntClick: (Hunt) -> Unit
+    private var hunts: List<HuntEntity>,
+    private val onHuntClick: (HuntEntity) -> Unit
 ) : RecyclerView.Adapter<HuntAdapter.HuntViewHolder>() {
 
     inner class HuntViewHolder(
         private val binding: ItemHuntBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(hunt: Hunt) {
+        fun bind(hunt: HuntEntity) {
             binding.pokemonName.text = hunt.pokemonName
             binding.pokemonGameName.text = hunt.pokemonGameName
             binding.numOfEncounters.text = "Encounters: ${hunt.numOfEncounters}"
