@@ -22,4 +22,10 @@ class HuntViewModel(private val repository: HuntRepository) : ViewModel() {
             repository.updateHunt(hunt)
         }
     }
+
+    fun deleteHunt(hunt: HuntEntity) {
+        viewModelScope.launch {
+            repository.updateHunt(hunt)
+        }
+    }
 }
