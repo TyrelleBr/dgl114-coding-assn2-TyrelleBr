@@ -22,7 +22,14 @@ abstract class HuntDatabase : RoomDatabase() {
         fun getDatabase(context: Context): HuntDatabase {
 
             return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    HuntDatabase::class.java,
+                    "hunt_database"
+                ).build()
 
+                INSTANCE = instance
+                instance
             }
         }
     }
