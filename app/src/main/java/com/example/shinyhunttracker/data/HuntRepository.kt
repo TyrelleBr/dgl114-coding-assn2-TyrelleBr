@@ -10,4 +10,8 @@ class HuntRepository(private val huntDao: HuntDao) {
         huntDao.insertHunt(hunt)
     }
 
+    suspend fun updateHunt(hunt: HuntEntity) {
+        huntDao.updateHunt(hunt)
+    }
+
 }
