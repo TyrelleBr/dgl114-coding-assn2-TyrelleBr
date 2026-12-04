@@ -5,11 +5,17 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.shinyhunttracker.databinding.ItemHuntBinding
 import com.example.shinyhunttracker.data.HuntEntity
+import com.example.shinyhunttracker.models.Hunt
 
 class HuntAdapter(
     private var hunts: List<HuntEntity>,
     private val onHuntClick: (HuntEntity) -> Unit
 ) : RecyclerView.Adapter<HuntAdapter.HuntViewHolder>() {
+
+    fun updateHunts(newHunts: List<HuntEntity>) {
+        hunts = newHunts
+        notifyDataSetChanged()
+    }
 
     inner class HuntViewHolder(
         private val binding: ItemHuntBinding
