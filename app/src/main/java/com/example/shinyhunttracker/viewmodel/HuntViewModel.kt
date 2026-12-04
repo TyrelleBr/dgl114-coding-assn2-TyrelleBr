@@ -5,7 +5,6 @@ import com.example.shinyhunttracker.data.HuntEntity
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
-
 import com.example.shinyhunttracker.data.HuntRepository
 
 class HuntViewModel(private val repository: HuntRepository) : ViewModel() {
