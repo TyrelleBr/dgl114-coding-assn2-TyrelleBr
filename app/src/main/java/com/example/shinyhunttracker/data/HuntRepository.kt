@@ -14,4 +14,8 @@ class HuntRepository(private val huntDao: HuntDao) {
         huntDao.updateHunt(hunt)
     }
 
+    suspend fun deleteHunt(hunt: HuntEntity) {
+        huntDao.deleteHunt(hunt)
+    }
+
 }
