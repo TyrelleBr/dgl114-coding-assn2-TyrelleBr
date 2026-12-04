@@ -1,4 +1,9 @@
 package com.example.shinyhunttracker.viemodel
 
-class HuntViewModel {
+import androidx.lifecycle.ViewModel
+
+import com.example.shinyhunttracker.data.HuntRepository
+
+class HuntViewModel(private val repository: HuntRepository) : ViewModel() {
+
 }
