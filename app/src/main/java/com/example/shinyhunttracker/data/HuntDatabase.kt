@@ -12,4 +12,6 @@ import androidx.room.RoomDatabase
 )
 abstract class HuntDatabase : RoomDatabase() {
 
+    abstract fun huntDao(): HuntDao
+
 }
